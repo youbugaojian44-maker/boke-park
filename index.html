@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>BOKE PARK | THE COMEDY AWARDS</title>
+<style>
+  :root {
+    --bg: #0b0808;
+    --panel: #16100f;
+    --panel-2: #221715;
+    --crimson: #7d1d1c;
+    --crimson-glow: rgba(158, 36, 34, 0.45);
+    --gold: #dfb96a;
+    --gold-hi: #f6e1a6;
+    --gold-lo: #987535;
+    --ink: #f8f3e8;
+    --muted: #b7ac9a;
+    --line: rgba(223, 185, 106, 0.24);
+    --line-hi: rgba(223, 185, 106, 0.58);
+    --radius: 18px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html { scroll-behavior: smooth; background: var(--bg); }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background:
+      radial-gradient(ellipse 120% 42% at 50% -4%, var(--crimson-glow), transparent 70%),
+      radial-gradient(circle at 12% 24%, rgba(223, 185, 106, 0.07), transparent 42%),
+      linear-gradient(180deg, #130c0b 0%, #0a0807 60%, #060505 100%);
+    min-height: 100dvh;
+    padding-bottom: calc(98px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, textarea { font: inherit; }
+  button { touch-action: manipulation; }
+
+  .shell { width: 100%; max-width: 540px; margin: 0 auto; padding: 0 15px 28px; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 25;
+    background: rgba(11, 8, 8, 0.92);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line); padding: 11px 15px;
+  }
+  .topbar-in { max-width: 540px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .logo { font-weight: 900; font-size: 18px; letter-spacing: 0.06em; line-height: 1.05; }
+  .logo span {
+    background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .logo small { display: block; font-size: 8.5px; letter-spacing: 0.22em; color: var(--muted); margin-top: 3px; font-weight: 700; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .pill-btn {
+    appearance: none; border: 1px solid var(--line-hi);
+    background: linear-gradient(180deg, rgba(125, 29, 28, 0.72), rgba(54, 14, 14, 0.9));
+    color: var(--gold-hi); border-radius: 999px; padding: 6px 11px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .mode-badge {
+    font-size: 9px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold);
+    border: 1px solid var(--line); background: rgba(223, 185, 106, 0.08); border-radius: 999px; padding: 6px 9px; white-space: nowrap;
+  }
+
+  .hero { text-align: center; padding: 28px 8px 18px; }
+  .hero-tag {
+    display: inline-block; font-size: 9.5px; font-weight: 900; letter-spacing: 0.22em; color: var(--gold);
+    border: 1px solid var(--line-hi); background: rgba(125, 29, 28, 0.28); padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .hero h1 { margin: 0; font-size: clamp(26px, 7.2vw, 32px); line-height: 1.36; font-weight: 900; }
+  .hero h1 em { font-style: normal; color: var(--gold-hi); }
+  .hero p { margin: 12px auto 0; max-width: 360px; font-size: 12.5px; line-height: 1.8; color: var(--muted); }
+
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    margin: 22px 2px 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(223, 185, 106, 0.15);
+  }
+  .sec-head h2 { margin: 0; font-size: 16.5px; font-weight: 900; }
+  .sec-head .en { font-size: 9.5px; letter-spacing: 0.16em; color: var(--gold); font-weight: 800; }
+
+  .card {
+    background: linear-gradient(165deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 17px; margin-bottom: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+  }
+  .card.grand {
+    position: relative; overflow: hidden; border-color: var(--line-hi);
+    background: radial-gradient(circle at 100% 0%, rgba(223, 185, 106, 0.16), transparent 46%),
+      linear-gradient(145deg, rgba(125, 29, 28, 0.56), rgba(24, 15, 14, 0.96) 64%);
+  }
+  .card.grand::after {
+    content: "AWARDS"; position: absolute; right: 12px; top: 10px;
+    font-size: 26px; font-weight: 900; letter-spacing: 0.12em; color: rgba(223, 185, 106, 0.1); pointer-events: none;
+  }
+
+  .kicker { font-size: 9.5px; font-weight: 900; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 8px; }
+  .prompt { margin: 0 0 14px; font-size: 16.5px; font-weight: 850; line-height: 1.72; overflow-wrap: anywhere; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+  .chip {
+    appearance: none; background: #120d0c; color: var(--muted); border: 1px solid var(--line);
+    border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .chip.active { color: var(--gold-hi); border-color: var(--gold); background: rgba(125, 29, 28, 0.45); }
+  .notice {
+    display: inline-block; font-size: 10px; font-weight: 800; color: #f7c7c5;
+    background: rgba(125, 29, 28, 0.48); border: 1px solid rgba(247, 199, 197, 0.35); border-radius: 8px; padding: 5px 9px; margin-bottom: 10px;
+  }
+
+  .modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .mode-card {
+    appearance: none; text-align: left; border-radius: 16px; border: 1px solid var(--line);
+    background: linear-gradient(160deg, #271b18, #140f0e); color: var(--ink);
+    padding: 15px 13px; min-height: 118px; display: flex; flex-direction: column; gap: 6px; cursor: pointer;
+  }
+  .mode-card:active { transform: scale(0.985); border-color: var(--gold); }
+  .mode-num { font-size: 9px; font-weight: 900; letter-spacing: 0.16em; color: var(--gold); }
+  .mode-title { font-size: 16px; font-weight: 900; }
+  .mode-desc { font-size: 11px; line-height: 1.55; color: var(--muted); }
+
+  .btn-primary, .btn-ghost, .btn-sec {
+    appearance: none; -webkit-appearance: none; border-radius: 13px; font-weight: 850; cursor: pointer; line-height: 1.45;
+  }
+  .btn-primary {
+    width: 100%; border: none; min-height: 48px; padding: 13px 16px; font-size: 14px; color: #1c1307;
+    background: linear-gradient(180deg, var(--gold-hi), var(--gold) 65%, var(--gold-lo));
+    box-shadow: 0 6px 18px rgba(223, 185, 106, 0.22);
+  }
+  .btn-ghost {
+    border: 1px solid var(--line-hi); background: rgba(223, 185, 106, 0.06); color: var(--gold-hi);
+    min-height: 42px; padding: 10px 14px; font-size: 12px;
+  }
+  .btn-sec {
+    width: 100%; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--ink);
+    min-height: 44px; padding: 11px 14px; font-size: 12px;
+  }
+  .stack { display: grid; gap: 9px; margin-top: 12px; }
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+
+  label { display: block; font-size: 12px; font-weight: 800; color: #d8cdb9; margin: 14px 0 6px; }
+  input[type="text"], textarea {
+    width: 100%; background: #100c0b; color: var(--ink); border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 13px; padding: 13px; font-size: 16px; line-height: 1.6; outline: none; -webkit-appearance: none;
+  }
+  input[type="text"]:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(223, 185, 106, 0.14); }
+  textarea { min-height: 96px; resize: vertical; }
+  .note { margin: 10px 0 0; font-size: 11px; line-height: 1.72; color: var(--muted); }
+
+  .list { display: grid; gap: 10px; margin-top: 12px; }
+  .item { background: #120e0d; border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 14px; padding: 14px; }
+  .item.picked { border-color: var(--gold); background: linear-gradient(145deg, rgba(125, 29, 28, 0.36), #16100f); box-shadow: inset 3px 0 0 var(--gold); }
+  .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+  .item-name { font-size: 12.5px; font-weight: 900; color: var(--gold-hi); }
+  .item-body { margin: 0; font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }
+
+  .scores { display: grid; gap: 9px; margin-top: 12px; }
+  .score-box { background: #15100f; border: 1px solid rgba(255, 255, 255, 0.1); border-left: 3px solid var(--gold); border-radius: 13px; padding: 12px; }
+  .score-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 900; color: var(--gold); margin-bottom: 5px; }
+  .score-text { margin: 0; font-size: 12px; line-height: 1.7; color: #e4dbca; }
+
+  .result-card { margin-top: 14px; padding: 14px; border-radius: 14px; background: #120e0d; border: 1px solid var(--line-hi); font-size: 13px; line-height: 1.8; }
+
+  .badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .badge { background: #120e0d; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 13px; padding: 11px; }
+  .badge.on { border-color: var(--gold); background: rgba(125, 29, 28, 0.25); }
+  .badge-t { font-size: 12px; font-weight: 900; color: var(--gold-hi); }
+  .badge-d { font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+  .meta { font-size: 10px; color: var(--muted); margin-bottom: 6px; }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .act { appearance: none; background: #1c1513; color: var(--ink); border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .act.on { color: var(--gold-hi); border-color: var(--gold); }
+
+  .card-canvas { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line-hi); margin-top: 12px; display: block; }
+
+  .view { display: none; animation: viewIn 0.2s ease-out; }
+  .view.active { display: block; }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .disclaimer { text-align: center; font-size: 10px; line-height: 1.85; color: #8f8474; margin-top: 24px; padding: 0 6px; }
+
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    background: rgba(10, 7, 7, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--line); padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+  }
+  .dock-in { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .dock-btn { appearance: none; background: transparent; border: 1px solid transparent; color: var(--muted); border-radius: 12px; padding: 10px 2px; font-size: 11.5px; font-weight: 850; cursor: pointer; }
+  .dock-btn.active { color: var(--gold-hi); background: rgba(125, 29, 28, 0.44); border-color: rgba(223, 185, 106, 0.35); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    max-width: calc(100vw - 32px); background: #2b1816; color: var(--gold-hi); border: 1px solid var(--line-hi);
+    border-radius: 999px; padding: 10px 16px; font-size: 11px; font-weight: 850;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 50; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.72);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: 100%; max-width: 360px; background: linear-gradient(165deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line-hi); border-radius: 18px; padding: 20px;
+  }
+  .modal-title { margin: 0 0 8px; font-size: 16px; font-weight: 900; color: var(--gold-hi); }
+  .modal-msg { margin: 0 0 16px; font-size: 13px; line-height: 1.7; color: var(--ink); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="logo">BOKE<span>PARK</span><small>THE COMEDY AWARDS</small></div>
+      <div class="top-actions">
+        <button class="pill-btn" data-view="extras" type="button">履歴・称号</button>
+        <div class="mode-badge" id="modeBadge">HOME</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-tag">THE GRAND COMEDY SHOWDOWN</div>
+        <h1>その一言で、<br><em>会場を沸かせろ。</em></h1>
+        <p>賞レースの緊張感と、気軽な大喜利をひとつに。<br>iPhone Safari向けに整えた「BOKE PARK」</p>
+      </div>
+
+      <div class="card grand">
+        <div class="kicker">TODAY'S BEST BOKE / 今日の名ボケ</div>
+        <div id="featuredBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">RANDOM TOPIC GACHA / お題ガチャ</div>
+        <div class="chips" id="genreChips"></div>
+        <div class="notice" id="photoNotice" style="display:none;">写真で一言系は画像素材が未実装のため、テキストお題で代替表示しています。</div>
+        <p class="prompt" id="gachaPrompt" style="font-size:15px;margin-bottom:10px;"></p>
+        <div class="split">
+          <button class="btn-ghost" id="gachaDraw" type="button">お題ガチャを引く 🎲</button>
+          <button class="btn-sec" id="gachaUse" type="button">今日のお題に使う</button>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>遊び方を選ぶ</h2><span class="en">PICK YOUR GAME</span></div>
+      <div class="modes">
+        <button class="mode-card" data-view="daily" type="button"><span class="mode-num">01 / DAILY</span><span class="mode-title">今日のお題</span><span class="mode-desc">今日の一問に、自由にボケよう。</span></button>
+        <button class="mode-card" data-view="challenge" type="button"><span class="mode-num">02 / CHALLENGE</span><span class="mode-title">無茶ぶり</span><span class="mode-desc">ランダムお題を連続で即興回答。</span></button>
+        <button class="mode-card" data-view="battle" type="button"><span class="mode-num">03 / BATTLE</span><span class="mode-title">対決</span><span class="mode-desc">2つの回答を並べて勝負。</span></button>
+        <button class="mode-card" data-view="diag" type="button"><span class="mode-num">04 / TYPE</span><span class="mode-title">ボケ診断</span><span class="mode-desc">回答の傾向からボケタイプを診断。</span></button>
+      </div>
+
+      <div class="sec-head"><h2>グランド大会</h2><span class="en">THE MAIN EVENT</span></div>
+      <div class="card grand">
+        <div class="kicker">THE COMEDY AWARDS</div>
+        <p class="prompt" style="font-size:14.5px;font-weight:650;">ローカル簡易採点と、あなたの最終投票。自分だけの賞レースを開催しよう。</p>
+        <button class="btn-primary" data-view="entry" type="button">大会に出場する →</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-daily">
+      <div class="sec-head"><h2>今日のお題</h2><span class="en">01 / DAILY</span></div>
+      <div class="card">
+        <div class="kicker">TODAY'S TOPIC</div><p class="prompt" id="dailyPrompt"></p>
+        <button class="btn-ghost" id="dailyNext" type="button">別のお題にする ↻</button>
+        <label for="dailyText">あなたの回答</label><textarea id="dailyText" placeholder="思いついた一言を入力"></textarea>
+        <div class="stack">
+          <button class="btn-ghost" id="dailySave" type="button">履歴に保存する</button>
+          <button class="btn-primary" id="dailySend" type="button">この回答をグランド大会へ送る</button>
+          <button class="btn-sec" data-view="home" type="button">← ホームへ戻る</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-challenge">
+      <div class="sec-head"><h2>無茶ぶり</h2><span class="en">02 / CHALLENGE</span></div>
+      <div class="card">
+        <div class="kicker">STREAK: <span id="streakNum">0</span> 問連続</div><p class="prompt" id="challengePrompt"></p>
+        <label for="challengeText">即興ボケ</label><textarea id="challengeText" placeholder="テンポ重視で即答！"></textarea>
+        <div class="stack">
+          <button class="btn-primary" id="challengeNext" type="button">回答して次のお題へ →</button>
+          <button class="btn-sec" id="challengeSend" type="button">今の回答を大会へ送る</button>
+          <button class="btn-sec" data-view="home" type="button">← ホームへ戻る</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-battle">
+      <div class="sec-head"><h2>対決</h2><span class="en">03 / BATTLE</span></div>
+      <div class="card">
+        <label for="battleA">コーナーAの回答</label><textarea id="battleA" placeholder="1つ目のボケ"></textarea>
+        <label for="battleB">コーナーBの回答</label><textarea id="battleB" placeholder="2つ目のボケ"></textarea>
+        <div class="stack">
+          <button class="btn-primary" id="battleRun" type="button">勝敗を判定する</button>
+          <button class="btn-sec" data-view="home" type="button">← ホームへ戻る</button>
+        </div>
+        <div id="battleOut"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-diag">
+      <div class="sec-head"><h2>ボケ診断</h2><span class="en">04 / TYPE</span></div>
+      <div class="card">
+        <label for="diagText">普段のボケ・回答を貼り付け</label><textarea id="diagText" placeholder="例：〇〇かと思ったら△△だった"></textarea>
+        <div class="stack">
+          <button class="btn-primary" id="diagRun" type="button">タイプを診断する</button>
+          <button class="btn-sec" data-view="home" type="button">← ホームへ戻る</button>
+        </div>
+        <div id="diagOut"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-entry">
+      <div class="sec-head"><h2>本日の決勝お題</h2><span class="en">FINAL ROUND</span></div>
+      <div class="card">
+        <div class="kicker">TODAY'S TOPIC</div><p class="prompt" id="entryPrompt"></p>
+        <button class="btn-ghost" id="entryNext" type="button">別のお題にする ↻</button>
+        <label for="entryName">出場者名</label><input id="entryName" type="text" maxlength="20" placeholder="例：敗訴ポテト配送" />
+        <label for="entryAnswer">決勝ネタ（回答）</label><textarea id="entryAnswer" maxlength="180" placeholder="あなたの渾身の一答をどうぞ。"></textarea>
+        <div class="stack"><button class="btn-primary" id="entryAdd" type="button">この回答でエントリー</button></div>
+        <p class="note">最大4組までエントリー可能。</p>
+      </div>
+      <div class="card" id="entryCard" style="display:none;">
+        <div class="kicker">ENTRY LIST (<span id="entryCount">0</span> / 4)</div>
+        <div class="list" id="entryList"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-judge">
+      <div class="sec-head"><h2>審査員による採点</h2><span class="en">THE JUDGES</span></div>
+      <div class="card">
+        <button class="btn-primary" id="judgeRun" type="button">審査を開始する</button>
+        <p class="note" id="judgeNote">先に「大会」で1組以上エントリーしてね。</p>
+      </div>
+      <div id="judgeList"></div>
+    </section>
+
+    <section class="view" id="view-vote">
+      <div class="sec-head"><h2>あなたの最終投票</h2><span class="en">THE FINAL VOTE</span></div>
+      <div class="card">
+        <div class="list" id="voteList"></div>
+        <label for="voteComment">あなたの一言総評（任意）</label><textarea id="voteComment" maxlength="100" placeholder="例：理屈抜きでこれが一番好き。"></textarea>
+        <div class="stack"><button class="btn-primary" id="voteDecide" type="button">この一票で優勝を決定する</button></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-result">
+      <div class="sec-head"><h2>優勝発表</h2><span class="en">CHAMPION</span></div>
+      <div id="resultBox"><div class="card"><p class="note" style="margin:0;">まだ優勝が決まっていません。</p></div></div>
+    </section>
+
+    <section class="view" id="view-extras">
+      <div class="sec-head"><h2>称号・実績</h2><span class="en">TITLES</span></div>
+      <div class="card">
+        <div class="kicker">STATS / 回答数: <span id="stAns">0</span> ・ 優勝: <span id="stWin">0</span> ・ 連覇: <span id="stStreak">0</span></div>
+        <div class="badges" id="badgeList"></div>
+      </div>
+      <div class="sec-head"><h2>ボケ履歴・お気に入り</h2><span class="en">HISTORY (<span id="histCount">0</span>)</span></div>
+      <div class="card">
+        <div class="split">
+          <button class="btn-ghost" id="histAll" type="button">すべて表示</button>
+          <button class="btn-sec" id="histFav" type="button">お気に入りのみ</button>
+        </div>
+        <div class="list" id="histList"></div>
+        <div class="stack">
+          <button class="btn-sec" id="histClear" type="button">履歴をすべて削除</button>
+          <button class="btn-sec" data-view="home" type="button">← ホームへ戻る</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      BOKE PARK | THE COMEDY AWARDS<br>
+      回答・投票・履歴はこの端末のブラウザ領域に保存されます（Safariの制限やデータ削除で消える場合があります）。<br>
+      ※審査・診断・勝敗判定はローカル簡易ロジックであり、実AI API・全国ランキング・他ユーザー通信は非対応です。
+    </div>
+  </main>
+
+  <nav class="dock">
+    <div class="dock-in">
+      <button class="dock-btn active" data-view="home" type="button">ホーム</button>
+      <button class="dock-btn" data-view="entry" type="button">大会</button>
+      <button class="dock-btn" data-view="judge" type="button">審査</button>
+      <button class="dock-btn" data-view="vote" type="button">投票</button>
+      <button class="dock-btn" data-view="result" type="button">結果</button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="modal-title" id="modalTitle">確認</h3>
+      <p class="modal-msg" id="modalMsg"></p>
+      <div class="split">
+        <button class="btn-sec" id="modalCancel" type="button">キャンセル</button>
+        <button class="btn-primary" id="modalOk" type="button">実行する</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const STATE_KEY = "bokepark_v3_state";
+  const EXTRA_KEY = "bokepark_v3_extra";
+
+  const TOPICS = [
+    "世界一スケールの小さいヒーロー。その活躍とは？",
+    "コンビニのレジ横で、急に始まった歴史的な交渉とは？",
+    "『この人、絶対今日が人生2周目だな』と思った瞬間は？",
+    "史上もっとも緊張感のない最終回。どんなラスト？",
+    "AIに恋愛相談したら、想像以上にクセが強かった。何と言われた？",
+    "深夜2時に届く通知の中で、一番じわじわくる文面は？"
+  ];
+  const MUCHABURI = [
+    "冷蔵庫のプリンに書かれていた、絶対に無視できない警告とは？",
+    "エレベーターで3階分だけ気まずい空気になった理由",
+    "伝説のDJが最初にかけた、まさかの生活音",
+    "宇宙人が地球に来て、最初に諦めたこと"
+  ];
+  const GENRES = [
+    { id: "all", label: "すべて" },
+    { id: "daily", label: "日常系" },
+    { id: "surreal", label: "シュール系" },
+    { id: "classic", label: "王道大喜利系" },
+    { id: "muchaburi", label: "無茶ぶり系" },
+    { id: "fill", label: "穴埋め系" },
+    { id: "photo", label: "写真で一言系" }
+  ];
+  const GENRE_MAP = {
+    daily: ["コンビニのレジ横で、急に始まった歴史的な交渉とは？", "エレベーターで3階分だけ気まずい空気になった理由"],
+    surreal: ["世界一スケールの小さいヒーロー。その活躍とは？", "伝説のDJが最初にかけた、まさかの生活音"],
+    classic: ["史上もっとも緊張感のない最終回。どんなラスト？", "深夜2時に届く通知の中で、一番じわじわくる文面は？"],
+    muchaburi: MUCHABURI,
+    fill: ["『この人、絶対今日が人生2周目だな』と思った瞬間は＿＿＿", "AIに恋愛相談したら、想像以上に＿＿＿と言われた"],
+    photo: TOPICS
+  };
+  const TITLES = [
+    { id: "first", name: "初投稿", desc: "初めてボケを投稿" },
+    { id: "challenger", name: "挑戦者", desc: "10回回答を達成" },
+    { id: "regular", name: "常連", desc: "50回回答を達成" },
+    { id: "entrant", name: "大会出場者", desc: "グランド大会に参加" },
+    { id: "finalist", name: "ファイナリスト", desc: "決勝審査まで進出" },
+    { id: "champion", name: "チャンピオン", desc: "優勝を達成" },
+    { id: "streak_champ", name: "連覇王", desc: "2大会連続優勝" }
+  ];
+
+  const mem = {};
+  const getStore = (k) => { try { return localStorage.getItem(k); } catch { return mem[k] || null; } };
+  const setStore = (k, v) => { try { localStorage.setItem(k, v); } catch { mem[k] = v; } };
+
+  let state = { topicIdx: 0, challengeIdx: 0, streak: 0, entries: [], judged: false, voteId: null, comment: "", winnerId: null };
+  try { const s = JSON.parse(getStore(STATE_KEY) || "null"); if (s) state = { ...state, ...s }; } catch {}
+  const saveState = () => setStore(STATE_KEY, JSON.stringify(state));
+
+  let extra = {
+    history: [], favOnly: false, featuredId: null, genre: "all", lastGachaIdx: -1, gachaTopic: TOPICS[0],
+    stats: { answers: 0, entered: 0, judgedCount: 0, wins: 0, streakWins: 0, lastWinner: "" }, unlocked: []
+  };
+  try {
+    const e = JSON.parse(getStore(EXTRA_KEY) || "null");
+    if (e) extra = { ...extra, ...e, stats: { ...extra.stats, ...(e.stats || {}) } };
+  } catch {}
+  const saveExtra = () => setStore(EXTRA_KEY, JSON.stringify(extra));
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+  const nextIdx = (cur, len) => (len <= 1 ? 0 : (cur + 1) % len);
+
+  const toast = (msg) => {
+    const el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2000);
+  };
+
+  let pendingAction = null;
+  const openModal = (title, msg, onOk) => {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalMsg").textContent = msg;
+    pendingAction = onOk;
+    document.getElementById("modal").classList.add("open");
+  };
+  const closeModal = () => { pendingAction = null; document.getElementById("modal").classList.remove("open"); };
+  document.getElementById("modalCancel").addEventListener("click", closeModal);
+  document.getElementById("modalOk").addEventListener("click", () => { const fn = pendingAction; closeModal(); if (fn) fn(); });
+
+  function checkTitles() {
+    const s = extra.stats;
+    const rules = [
+      ["first", s.answers >= 1], ["challenger", s.answers >= 10], ["regular", s.answers >= 50],
+      ["entrant", s.entered >= 1], ["finalist", s.judgedCount >= 1], ["champion", s.wins >= 1],
+      ["streak_champ", s.streakWins >= 2]
+    ];
+    const got = [];
+    rules.forEach(([id, ok]) => {
+      if (ok && !extra.unlocked.includes(id)) {
+        extra.unlocked.push(id);
+        const found = TITLES.find((t) => t.id === id);
+        if (found) got.push(found.name);
+      }
+    });
+    if (got.length) toast(`称号獲得：${got.join("・")}！`);
+  }
+
+  function addHistory(topic, text, source) {
+    const clean = text.trim();
+    if (!clean) return;
+    const item = { id: String(Date.now() + Math.random()), topic: topic || "自由お題", text: clean, source, fav: false, at: new Date().toLocaleDateString("ja-JP") };
+    extra.history = [item, ...extra.history].slice(0, 120);
+    if (!extra.featuredId) extra.featuredId = item.id;
+    extra.stats.answers += 1;
+    checkTitles(); saveExtra();
+  }
+
+  function setView(name) {
+    document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+    const target = document.getElementById(`view-${name}`);
+    if (target) target.classList.add("active");
+    const dockName = ["entry","judge","vote","result"].includes(name) ? name : "home";
+    document.querySelectorAll(".dock-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === dockName));
+    document.getElementById("modeBadge").textContent = name.toUpperCase();
+    if (name === "extras" || name === "home") renderExtras();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function scoreBoke(text) {
+    const len = text.trim().length;
+    if (len < 4) return { a: 78, b: 79, ca: "材料不足です。もう一言足すと形になります。", cb: "角度を乗せる余白を作りましょう。" };
+    return {
+      a: Math.min(99, len <= 24 ? 93 : 90),
+      b: Math.min(99, /[「」『』！？!?]/.test(text) ? 95 : 91),
+      ca: "言葉の切り方と着地が安定（ローカル簡易判定）。",
+      cb: "前提から半歩ズラす視点が光る評価（ローカル簡易判定）。"
+    };
+  }
+
+  function diagBoke(text) {
+    const t = text.trim();
+    if (!t) return { title: "未入力タイプ", body: "回答を入力すると傾向を表示します。" };
+    if (/[！？!?]/.test(t)) return { title: "感情爆発タイプ", body: "勢いと強調で空気を掴むスタイルです。" };
+    if (/と思ったら|だった|急に|実は|まさか/.test(t)) return { title: "裏切り構成タイプ", body: "前提を置いてからズラす王道構成です。" };
+    if (t.length <= 16) return { title: "瞬発ワードタイプ", body: "削ぎ落とした短文で刺す無茶ぶり向きです。" };
+    return { title: "世界観構築タイプ", body: "情景や関係性を丁寧に描く決勝向きです。" };
+  }
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); toast("コピーしました！"); }
+    catch { toast("自動コピー不可のため手動でコピーしてください"); }
+  }
+
+  function drawCanvas(ctx, w, h, win, score, comment) {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#4c1312"); g.addColorStop(0.55, "#171110"); g.addColorStop(1, "#090707");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#dfb96a"; ctx.lineWidth = 6; ctx.strokeRect(24, 24, w - 48, h - 48);
+    ctx.fillStyle = "#f6e1a6"; ctx.font = "900 26px sans-serif"; ctx.fillText("BOKE PARK  |  GRAND CHAMPION", 56, 80);
+    ctx.fillStyle = "#b7ac9a"; ctx.font = "700 19px sans-serif"; ctx.fillText(`LOCAL SCORE: ${score} PTS`, 56, 116);
+    ctx.fillStyle = "#f8f3e8"; ctx.font = "900 32px sans-serif"; ctx.fillText(win.name.slice(0, 18), 56, 166);
+    ctx.fillStyle = "#dfb96a"; ctx.font = "700 24px sans-serif"; ctx.fillText(`「${win.text.slice(0, 26)}」`, 56, 222);
+    ctx.fillStyle = "#e4dbca"; ctx.font = "600 19px sans-serif"; ctx.fillText(`総評: ${comment.slice(0, 32)}`, 56, 304);
+  }
+
+  function renderFeatured() {
+    const box = document.getElementById("featuredBox");
+    const chosen = extra.history.find((h) => h.id === extra.featuredId) || extra.history.find((h) => h.fav) || extra.history[0];
+    if (!chosen) { box.innerHTML = `<p class="note" style="margin:0;">お気に入りや履歴から「今日の名ボケ」を選べます。</p>`; return; }
+    const share = `【BOKE PARK 今日の名ボケ】「${chosen.text}」 #BOKEPARK`;
+    box.innerHTML = `
+      <p class="item-body" style="font-size:15px;">「${esc(chosen.text)}」</p>
+      <div class="meta" style="margin-top:6px;">お題：${esc(chosen.topic)}</div>
+      <div class="actions">
+        <button class="act" id="copyFeat" type="button">シェア文をコピー</button>
+        <button class="act" data-view="extras" type="button">履歴・お気に入りで選ぶ</button>
+      </div>
+    `;
+    document.getElementById("copyFeat").addEventListener("click", () => copyText(share));
+    box.querySelectorAll("[data-view]").forEach((el) => el.addEventListener("click", () => setView(el.dataset.view)));
+  }
+
+  function renderGenres() {
+    const wrap = document.getElementById("genreChips");
+    wrap.innerHTML = GENRES.map((g) => `<button class="chip ${extra.genre === g.id ? "active" : ""}" data-g="${g.id}" type="button">${esc(g.label)}</button>`).join("");
+    wrap.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => {
+      extra.genre = b.dataset.g; saveExtra(); renderGenres();
+      document.getElementById("photoNotice").style.display = extra.genre === "photo" ? "inline-block" : "none";
+    }));
+    document.getElementById("gachaPrompt").textContent = extra.gachaTopic || TOPICS[0];
+  }
+
+  function renderExtras() {
+    document.getElementById("stAns").textContent = extra.stats.answers;
+    document.getElementById("stWin").textContent = extra.stats.wins;
+    document.getElementById("stStreak").textContent = extra.stats.streakWins;
+    document.getElementById("histCount").textContent = extra.history.length;
+    document.getElementById("badgeList").innerHTML = TITLES.map((t) => {
+      const on = extra.unlocked.includes(t.id);
+      return `<div class="badge ${on ? "on" : ""}"><div class="badge-t">${on ? "★ " : "☆ "}${esc(t.name)}</div><div class="badge-d">${esc(t.desc)}</div></div>`;
+    }).join("");
+    const rows = extra.favOnly ? extra.history.filter((h) => h.fav) : extra.history;
+    const hl = document.getElementById("histList");
+    if (!rows.length) { hl.innerHTML = `<p class="note" style="margin:0;">表示できる履歴がありません。</p>`; return; }
+    hl.innerHTML = rows.map((h) => `
+      <div class="item">
+        <div class="meta">${esc(h.at)} / ${esc(h.source)} / ${esc(h.topic)}</div>
+        <p class="item-body">${esc(h.text)}</p>
+        <div class="actions">
+          <button class="act ${h.fav ? "on" : ""}" data-fav="${h.id}" type="button">${h.fav ? "★ お気に入り" : "☆ お気に入り"}</button>
+          <button class="act ${extra.featuredId === h.id ? "on" : ""}" data-feat="${h.id}" type="button">名ボケ指定</button>
+          <button class="act" data-del="${h.id}" type="button">削除</button>
+        </div>
+      </div>
+    `).join("");
+    hl.querySelectorAll("[data-fav]").forEach((b) => b.addEventListener("click", () => {
+      const item = extra.history.find((x) => x.id === b.dataset.fav);
+      if (item) { item.fav = !item.fav; saveExtra(); renderExtras(); }
+    }));
+    hl.querySelectorAll("[data-feat]").forEach((b) => b.addEventListener("click", () => {
+      extra.featuredId = b.dataset.feat; saveExtra(); renderExtras(); renderFeatured(); toast("今日の名ボケに設定しました");
+    }));
+    hl.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
+      openModal("履歴の削除", "この履歴を削除しますか？", () => {
+        extra.history = extra.history.filter((x) => x.id !== b.dataset.del);
+        if (extra.featuredId === b.dataset.del) extra.featuredId = extra.history[0]?.id || null;
+        saveExtra(); renderExtras(); renderFeatured(); toast("削除しました");
+      });
+    }));
+  }
+
+  function render() {
+    const topic = TOPICS[state.topicIdx % TOPICS.length];
+    document.getElementById("dailyPrompt").textContent = topic;
+    document.getElementById("entryPrompt").textContent = topic;
+    document.getElementById("challengePrompt").textContent = MUCHABURI[state.challengeIdx % MUCHABURI.length];
+    document.getElementById("streakNum").textContent = state.streak;
+
+    const jn = document.getElementById("judgeNote");
+    jn.textContent = !state.entries.length ? "先に「大会」で1組以上エントリーしてね。"
+      : (!state.judged ? `${state.entries.length}組がエントリー中。採点を開始できます。` : "採点完了。「投票」タブで最終決定に進めます。");
+
+    const card = document.getElementById("entryCard");
+    document.getElementById("entryCount").textContent = state.entries.length;
+    if (state.entries.length) {
+      card.style.display = "block";
+      document.getElementById("entryList").innerHTML = state.entries.map((e, i) => `<div class="item"><div class="item-top"><span class="item-name">#${i+1} ${esc(e.name)}</span></div><p class="item-body">${esc(e.text)}</p></div>`).join("");
+    } else card.style.display = "none";
+
+    document.getElementById("judgeList").innerHTML = (state.judged && state.entries.length)
+      ? state.entries.map((e, i) => `
+        <div class="card">
+          <div class="item-top"><span class="item-name">#${i+1} ${esc(e.name)}</span><span>簡易合計 ${e.s.a + e.s.b}点</span></div>
+          <p class="item-body">${esc(e.text)}</p>
+          <div class="scores">
+            <div class="score-box"><div class="score-head"><span>構成・精度（ローカル）</span><span>${e.s.a}点</span></div><p class="score-text">${esc(e.s.ca)}</p></div>
+            <div class="score-box"><div class="score-head"><span>角度・飛躍（ローカル）</span><span>${e.s.b}点</span></div><p class="score-text">${esc(e.s.cb)}</p></div>
+          </div>
+        </div>
+      `).join("") : "";
+
+    const vl = document.getElementById("voteList");
+    if (!state.judged || !state.entries.length) vl.innerHTML = `<p class="note" style="margin:0;">先にエントリーして審査を開始してね。</p>`;
+    else {
+      vl.innerHTML = state.entries.map((e, i) => `<div class="item ${state.voteId === e.id ? "picked" : ""}" data-pick="${e.id}" style="cursor:pointer;"><div class="item-top"><span class="item-name">#${i+1} ${esc(e.name)}</span><span>${state.voteId === e.id ? "✓ 選択中" : "選択"}</span></div><p class="item-body">${esc(e.text)}</p></div>`).join("");
+      vl.querySelectorAll("[data-pick]").forEach((el) => el.addEventListener("click", () => { state.voteId = el.dataset.pick; saveState(); render(); }));
+    }
+
+    const rb = document.getElementById("resultBox");
+    const win = state.entries.find((e) => e.id === state.winnerId);
+    if (!win) { rb.innerHTML = `<div class="card"><p class="note" style="margin:0;">まだ優勝が決まっていません。</p></div>`; }
+    else {
+      const comment = state.comment || "一番笑った！";
+      const score = win.s ? (win.s.a + win.s.b) : 0;
+      const share = `【BOKE PARK グランド大会 優勝】${win.name}「${win.text.slice(0, 50)}」 ${score}点 #BOKEPARK`;
+      const losers = state.entries.filter((e) => e.id !== win.id);
+      rb.innerHTML = `
+        <div class="card grand" style="text-align:center;">
+          <div class="kicker">GRAND CHAMPION</div>
+          <div style="font-size:25px;font-weight:900;color:var(--gold-hi);">${esc(win.name)}</div>
+          <p class="item-body" style="margin:12px 0;">「${esc(win.text)}」</p>
+          <p class="note">簡易合計：${score}点 ／ 総評：${esc(comment)}</p>
+          <canvas id="winCanvas" class="card-canvas" width="800" height="380"></canvas>
+          <div class="stack">
+            <button class="btn-primary" id="copyWin" type="button">シェア文をコピー</button>
+            <button class="btn-sec" id="saveWin" type="button">カードを保存（失敗時はコピー）</button>
+            ${losers.length ? `<button class="btn-ghost" id="revivalBtn" type="button">敗者復活枠で再挑戦（${losers.length}組）</button>` : ""}
+            <button class="btn-ghost" id="resetBtn" type="button">次の大会へ（リセット）</button>
+          </div>
+        </div>
+      `;
+      const cv = document.getElementById("winCanvas");
+      drawCanvas(cv.getContext("2d"), cv.width, cv.height, win, score, comment);
+      document.getElementById("copyWin").addEventListener("click", () => copyText(share));
+      document.getElementById("saveWin").addEventListener("click", () => {
+        try { const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "boke-park-champion.png"; a.click(); toast("保存しました"); }
+        catch { copyText(share); }
+      });
+      const rev = document.getElementById("revivalBtn");
+      if (rev) rev.addEventListener("click", () => openModal("敗者復活枠", "非優勝の1組を次のエントリー欄へ移しますか？", () => {
+        const first = losers[0];
+        state = { ...state, topicIdx: nextIdx(state.topicIdx, TOPICS.length), entries: [], judged: false, voteId: null, comment: "", winnerId: null };
+        saveState(); render();
+        document.getElementById("entryName").value = `${first.name}（復活）`;
+        document.getElementById("entryAnswer").value = first.text;
+        setView("entry"); toast("敗者復活枠をセットしました");
+      }));
+      document.getElementById("resetBtn").addEventListener("click", () => openModal("大会リセット", "現在のエントリーと投票をリセットしますか？", () => {
+        state = { ...state, topicIdx: nextIdx(state.topicIdx, TOPICS.length), entries: [], judged: false, voteId: null, comment: "", winnerId: null };
+        document.getElementById("voteComment").value = "";
+        saveState(); render(); setView("entry"); toast("リセットしました");
+      }));
+    }
+    renderFeatured();
+  }
+
+  document.querySelectorAll("[data-view]").forEach((el) => el.addEventListener("click", () => setView(el.dataset.view)));
+  document.getElementById("gachaDraw").addEventListener("click", () => {
+    const pool = extra.genre === "all" ? TOPICS : (GENRE_MAP[extra.genre] || TOPICS);
+    let idx = Math.floor(Math.random() * pool.length);
+    if (pool.length > 1 && idx === extra.lastGachaIdx) idx = (idx + 1) % pool.length;
+    extra.lastGachaIdx = idx; extra.gachaTopic = pool[idx]; saveExtra(); renderGenres();
+  });
+  document.getElementById("gachaUse").addEventListener("click", () => {
+    document.getElementById("dailyPrompt").textContent = extra.gachaTopic; setView("daily"); toast("今日のお題に反映しました");
+  });
+  document.getElementById("dailyNext").addEventListener("click", () => { state.topicIdx = nextIdx(state.topicIdx, TOPICS.length); saveState(); render(); });
+  document.getElementById("dailySave").addEventListener("click", () => {
+    const v = document.getElementById("dailyText").value;
+    if (!v.trim()) return toast("先に回答を書いてね");
+    addHistory(document.getElementById("dailyPrompt").textContent, v, "今日のお題");
+    renderExtras(); renderFeatured(); toast("履歴に保存しました");
+  });
+  document.getElementById("dailySend").addEventListener("click", () => {
+    const el = document.getElementById("dailyText");
+    if (!el.value.trim()) return toast("先に回答を書いてね");
+    addHistory(document.getElementById("dailyPrompt").textContent, el.value, "今日のお題");
+    document.getElementById("entryAnswer").value = el.value.trim(); setView("entry"); toast("大会へ送りました");
+  });
+  document.getElementById("challengeNext").addEventListener("click", () => {
+    const el = document.getElementById("challengeText");
+    if (!el.value.trim()) return toast("即興ボケを入力してね");
+    addHistory(document.getElementById("challengePrompt").textContent, el.value, "無茶ぶり");
+    state.streak += 1; state.challengeIdx = nextIdx(state.challengeIdx, MUCHABURI.length);
+    el.value = ""; saveState(); render(); toast(`連続 ${state.streak} 問達成！`);
+  });
+  document.getElementById("challengeSend").addEventListener("click", () => {
+    const v = document.getElementById("challengeText").value.trim();
+    if (!v) return toast("先に回答を書いてね");
+    document.getElementById("entryAnswer").value = v; setView("entry"); toast("大会へ送りました");
+  });
+  document.getElementById("battleRun").addEventListener("click", () => {
+    const a = document.getElementById("battleA").value.trim(), b = document.getElementById("battleB").value.trim();
+    if (!a || !b) return toast("AとBの両方を入力してね");
+    const sa = scoreBoke(a), sb = scoreBoke(b), ta = sa.a + sa.b, tb = sb.a + sb.b;
+    const res = ta === tb ? "ドロー（接戦）" : (ta > tb ? "コーナーAの勝利" : "コーナーBの勝利");
+    addHistory("対決A", a, "対決"); addHistory("対決B", b, "対決");
+    document.getElementById("battleOut").innerHTML = `<div class="result-card"><strong>判定：${esc(res)}</strong><br>A：${ta}点 / B：${tb}点<br><span class="note">※ローカル簡易判定です。</span></div>`;
+  });
+  document.getElementById("diagRun").addEventListener("click", () => {
+    const v = document.getElementById("diagText").value, d = diagBoke(v);
+    if (v.trim()) addHistory("ボケ診断", v, "診断");
+    document.getElementById("diagOut").innerHTML = `<div class="result-card"><strong>${esc(d.title)}</strong><br>${esc(d.body)}</div>`;
+  });
+  document.getElementById("entryNext").addEventListener("click", () => { state.topicIdx = nextIdx(state.topicIdx, TOPICS.length); saveState(); render(); });
+  document.getElementById("entryAdd").addEventListener("click", () => {
+    if (state.entries.length >= 4) return toast("最大4組までです");
+    const name = document.getElementById("entryName").value.trim() || `出場者${state.entries.length + 1}`;
+    const text = document.getElementById("entryAnswer").value.trim();
+    if (!text) return toast("決勝ネタを入力してね");
+    state.entries.push({ id: String(Date.now() + Math.random()), name, text, s: scoreBoke(text) });
+    state.judged = false; state.winnerId = null; extra.stats.entered += 1;
+    addHistory(document.getElementById("entryPrompt").textContent, text, "大会エントリー");
+    saveState(); render(); document.getElementById("entryAnswer").value = ""; toast("エントリーしました");
+  });
+  document.getElementById("judgeRun").addEventListener("click", () => {
+    if (!state.entries.length) return toast("先に1組以上エントリーしてね");
+    state.entries = state.entries.map((e) => ({ ...e, s: scoreBoke(e.text) }));
+    state.judged = true;
+    if (!state.voteId || !state.entries.some((e) => e.id === state.voteId)) state.voteId = state.entries[0].id;
+    extra.stats.judgedCount += 1; checkTitles(); saveExtra(); saveState(); render(); toast("ローカル採点が完了しました");
+  });
+  document.getElementById("voteDecide").addEventListener("click", () => {
+    if (!state.entries.length) return toast("エントリーがありません");
+    const win = state.entries.find((e) => e.id === state.voteId) || state.entries[0];
+    state.winnerId = win.id; state.comment = document.getElementById("voteComment").value.trim();
+    extra.stats.wins += 1;
+    extra.stats.streakWins = (extra.stats.lastWinner === win.name) ? (extra.stats.streakWins + 1) : 1;
+    extra.stats.lastWinner = win.name;
+    checkTitles(); saveExtra(); saveState(); render(); setView("result"); toast("優勝を決定しました！");
+  });
+  document.getElementById("histAll").addEventListener("click", () => { extra.favOnly = false; saveExtra(); renderExtras(); });
+  document.getElementById("histFav").addEventListener("click", () => { extra.favOnly = true; saveExtra(); renderExtras(); });
+  document.getElementById("histClear").addEventListener("click", () => openModal("履歴の全削除", "履歴とお気に入り指定をすべて削除しますか？", () => {
+    extra.history = []; extra.featuredId = null; saveExtra(); renderExtras(); renderFeatured(); toast("履歴を削除しました");
+  }));
+
+  renderGenres(); renderExtras(); render();
+})();
+</script>
+</body>
+</html>
